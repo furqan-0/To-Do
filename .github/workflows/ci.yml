@@ -1,0 +1,58 @@
+name: CI - Backend + Frontend
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+jobs:
+  backend:
+    name: Backend CI
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 20
+
+      - name: Install backend dependencies
+        working-directory: todo-backend
+        run: npm ci
+
+      - name: Lint backend
+        working-directory: todo-backend
+        run: npm run lint
+
+      - name: Build backend Docker image
+        working-directory: todo-backend
+        run: docker build -t todo-backend .
+
+  frontend:
+    name: Frontend CI
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 20
+
+      - name: Install frontend dependencies
+        working-directory: todo-admin
+        run: npm ci
+
+      - name: Lint frontend
+        working-directory: todo-admin
+        run: npm run lint
+
+      - name: Build frontend Docker image
+        working-directory: todo-admin
+        run: docker build -t todo-admin .

@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  todo-api:
+    build:
+      context: ./todo-backend
+    container_name: todo-api
+    restart: always
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./todo-backend/.env
+    networks:
+      - todo-network
+
+  todo-web:
+    build:
+      context: ./todo-admin
+      args:
+        VITE_API_URL: http://localhost:5000/api/v1
+    container_name: todo-web
+    restart: always
+    env_file:
+      - ./todo-admin/.env
+    ports:
+      - "80:80"
+    depends_on:
+      - todo-api
+    networks:
+      - todo-network
+
+networks:
+  todo-network:
+    driver: bridge
