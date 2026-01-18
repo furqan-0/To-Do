@@ -11,9 +11,6 @@ RUN npm install
 
 COPY . .
 
-# ensure env is available
-COPY .env .env
-
 RUN npm run build
 
 FROM nginx:alpine
